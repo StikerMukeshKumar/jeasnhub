@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #F2EFE6;
+  --paper-dim: #E8E3D6;
+  --ink: #16140F;
+  --ink-soft: #2B2823;
+  --denim-900: #182634;
+  --denim-700: #2C4459;
+  --denim-500: #4C6E88;
+  --denim-300: #A9BCC4;
+  --stitch: #B9722F;
+  --stitch-dim: #8C561F;
+  --grey: #8A8578;
+  --line: rgba(22, 20, 15, 0.12);
+  --line-invert: rgba(242, 239, 230, 0.16);
+
+  /*
+    Font stacks: this build environment has no network access to Google
+    Fonts, so these fall back to system faces styled to approximate the
+    intended type system — a tall condensed grotesk for display, a clean
+    humanist sans for body, and a monospace for labels/prices/eyebrows.
+    Swap in next/font/google (Archivo / Inter / IBM Plex Mono) once
+    deployed with font access for pixel-identical typography.
+  */
+  --font-archivo: "Arial Narrow", "Helvetica Neue Condensed", Oswald, "Segoe UI", Arial, sans-serif;
+  --font-inter: "Inter", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
+  --font-plex-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-denim-900: var(--denim-900);
+  --color-denim-700: var(--denim-700);
+  --color-denim-500: var(--denim-500);
+  --color-denim-300: var(--denim-300);
+  --color-stitch: var(--stitch);
+  --color-stitch-dim: var(--stitch-dim);
+  --color-grey: var(--grey);
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--stitch);
+  color: var(--paper);
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.stitch-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--stitch) 0px,
+    var(--stitch) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 2px;
+}
+
+.stitch-rule-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--stitch) 0px,
+    var(--stitch) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  width: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.marquee-track {
+  display: inline-flex;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--stitch);
+  outline-offset: 3px;
+}
